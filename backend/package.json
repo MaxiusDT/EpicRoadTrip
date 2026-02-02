@@ -1,0 +1,21 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "check-ports": "bash -c 'for i in {0..9}; do lsof -i :300$i; done'",
+    "kill-ports": "bash -c 'for i in 3000 3001 3002 3003; do lsof -t -i:$i | xargs -r kill; done'",
+    "install:all": "cd auth && npm install && cd .. && cd booking && npm install && cd .. && cd event && npm install && cd .. && cd gateway && npm install",
+    "build": "nest build",
+    "build:all": "cd auth && nest build && cd .. && cd booking && nest build && cd .. && cd event && nest build && cd .. && cd gateway && nest build",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "seed": "ts-node src/seed.ts",
+    "start:all":"cd gateway && npm run start:dev && cd .. && cd auth && npm run start:dev && cd .. && cd booking && npm run start:dev && cd .. && cd event && npm run start:dev",
+    "stop-docker": "docker stop $(docker ps -q)",
+    "clean-all": "npm run kill-ports && npm run stop-docker",
+    "untrack-docs": "find . -type d -name 'documentation' -exec git rm -r --cached {} \\;"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,105 @@
+<div class="booking_container">
+
+  <h1>Mes recherches</h1>
+
+  <div *ngIf="searchs.length === 0" class="count2">
+    Pas de favoris pour le moment...
+  </div>
+
+  <div class="content_search">
+    <div *ngFor="let search of searchs" class="search">
+
+      <div class="top">
+        <img alt="save" height="30" ngSrc="../../../assets/svg/share-svgrepo-com.svg" priority width="30"
+             (click)="shareTrip(search)"/>
+        <h2>{{ search.trip.departure }} - {{ search.trip.arrival }}</h2>
+      </div>
+
+      <div class="cotent_search">
+        <img alt="date" height="20" ngSrc="../../../assets/svg/date-today-svgrepo-com.svg" priority width="20"/>
+        <p>{{ search.trip.startDate | date }}</p>
+      </div>
+
+      <div class="cotent_search">
+        <img alt="date" height="20" ngSrc="../../../assets/svg/price-tag-price-svgrepo-com.svg" priority width="20"/>
+        <p>{{ search.trip.price }} €</p>
+      </div>
+
+      <div class="bottom">
+        <button (click)="reservation(search)" class="basic">Réserver</button>
+        <button (click)="remove(search)" class="warn">Supprimer</button>
+      </div>
+
+      <div class="travelTypeIcon">
+        <img *ngIf="search.trip.travelType.travelType === 'BATEAU'" alt="boat" height="30"
+             ngSrc="../../../assets/svg/boat-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="search.trip.travelType.travelType === 'AVION'" alt="avion" height="30"
+             ngSrc="../../../assets/svg/plane-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="search.trip.travelType.travelType === 'VOITURE'" alt="car" height="30"
+             ngSrc="../../../assets/svg/car-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="search.trip.travelType.travelType === 'BUS'" alt="bus" height="30"
+             ngSrc="../../../assets/svg/bus-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="search.trip.travelType.travelType === 'PIED'" alt="pied" height="30"
+             ngSrc="../../../assets/svg/hiker-walk-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="search.trip.travelType.travelType === 'TRAIN'" alt="boat" height="30"
+             ngSrc="../../../assets/svg/train-svgrepo-com.svg" priority width="30"/>
+      </div>
+
+    </div>
+  </div>
+  <div *ngIf="searchs.length !== 0" class="count">
+    Vous avez {{ searchs.length }} favori(s) enregistré(s)
+  </div>
+
+  <h1 style="margin-top: 50px">Mes réservations</h1>
+
+  <div *ngIf="bookings.length === 0" class="count2">
+    Pas de réservations pour le moment...
+  </div>
+
+  <div class="content_search">
+
+    <div *ngFor="let booking of bookings" class="search">
+
+      <div class="top">
+        <img (click)="savePdf(booking)" alt="boat" height="30" ngSrc="../../../assets/svg/pdf-svgrepo-com.svg" priority
+             width="30"/>
+        <h2>{{ booking.trip.departure }} - {{ booking.trip.arrival }}</h2>
+      </div>
+
+      <div class="cotent_search">
+        <img alt="date" height="20" ngSrc="../../../assets/svg/date-today-svgrepo-com.svg" priority width="20"/>
+        <p>{{ booking.trip.startDate | date }}</p>
+      </div>
+
+      <div class="cotent_search">
+        <img alt="date" height="20" ngSrc="../../../assets/svg/price-tag-price-svgrepo-com.svg" priority width="20"/>
+        <p>{{ booking.trip.price }} €</p>
+      </div>
+
+      <div class="bottom">
+        <button (click)="openMap(booking)" class="basic">Carte</button>
+        <button (click)="removeBooking(booking)" class="warn">Supprimer</button>
+      </div>
+
+      <div class="travelTypeIcon">
+        <img *ngIf="booking.trip.travelType.travelType === 'BATEAU'" alt="boat" height="30"
+             ngSrc="../../../assets/svg/boat-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="booking.trip.travelType.travelType === 'AVION'" alt="avion" height="30"
+             ngSrc="../../../assets/svg/plane-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="booking.trip.travelType.travelType === 'VOITURE'" alt="car" height="30"
+             ngSrc="../../../assets/svg/car-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="booking.trip.travelType.travelType === 'BUS'" alt="bus" height="30"
+             ngSrc="../../../assets/svg/bus-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="booking.trip.travelType.travelType === 'PIED'" alt="pied" height="30"
+             ngSrc="../../../assets/svg/hiker-walk-svgrepo-com.svg" priority width="30"/>
+        <img *ngIf="booking.trip.travelType.travelType === 'TRAIN'" alt="boat" height="30"
+             ngSrc="../../../assets/svg/train-svgrepo-com.svg" priority width="30"/>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="bookings.length !== 0" class="count">
+    Vous avez {{ bookings.length }} réservation(s) en cours
+  </div>
+
+</div>

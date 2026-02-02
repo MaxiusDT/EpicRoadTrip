@@ -1,0 +1,17 @@
+<h1 mat-dialog-title>Partage</h1>
+<mat-dialog-content>
+  <form [formGroup]="emailForm">
+
+    <p>Saisir l'adresse mail pour le partage :</p>
+    <mat-form-field class="inputCustom">
+      <mat-label>Email</mat-label>
+      <input formControlName="email" matInput type="email">
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Annuler</button>
+  <button [disabled]="!emailForm.valid" mat-button (click)="shareData()" cdkFocusInitial>Partager</button>
+</mat-dialog-actions>

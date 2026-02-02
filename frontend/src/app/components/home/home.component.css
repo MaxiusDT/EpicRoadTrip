@@ -1,0 +1,160 @@
+.home {
+  background: url("/assets/img/bg.jpg") no-repeat center;
+  z-index: -10;
+  height: 100vh;
+  position: fixed;
+  width: 100%;
+}
+
+.content_home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  margin-top: 80px;
+}
+
+form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  background-color: white;
+  width: fit-content;
+  padding: 50px 60px 20px 60px;
+  border-radius: 5px;
+}
+
+.inputCustom {
+  margin-right: 20px;
+}
+
+.sub {
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  text-transform: uppercase;
+  color: white;
+  font-weight: bolder;
+  margin-bottom: 90px;
+}
+
+h1 {
+  font-size: 70px;
+}
+
+h2 {
+  margin-top: 130px;
+  font-size: 40px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+@media (max-width: 800px) {
+  form {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 50px;
+  }
+
+  h2 {
+    font-size: 30px;
+    margin-top: 50px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+}
+
+.content_trip {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+}
+
+.trip {
+  width: 300px;
+  padding: 10px 40px;
+  border-radius: 20px;
+  margin: 10px 0;
+  border: 3px solid #7b7b7b;
+  background-color: #fdfdfd;
+}
+
+.date {
+  margin-top: 20px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: row;
+}
+
+.date p {
+  margin: 0 0 0 20px;
+}
+
+.trip .dest {
+  margin-top: 30px;
+  margin-bottom: 40px;
+  text-align: left;
+  font-size: 30px;
+  font-weight: bolder;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: row;
+}
+
+.dest h2 {
+  color: black !important;
+  font-size: 15px;
+  margin: 0 !important;
+}
+.dest img {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dest img:hover {
+  background-color: rgba(180, 180, 180, 0.23);
+}
+
+.price {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  flex-direction: row;
+}
+
+.price h4 {
+  margin: 0 10px 0 0;
+  font-size: 30px;
+  font-weight: bolder;
+  color: #069559;
+}
+
+.formNb {
+  margin: 10px 0;
+  padding: 0;
+}
+
+.travelType > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+}
+
+.travelType h4 {
+  margin: 0 0 0 10px;
+}

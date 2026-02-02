@@ -1,0 +1,158 @@
+<div class="home"></div>
+
+<div class="content_home">
+
+  <h2>organisez votre road trip</h2>
+  <h1>en france</h1>
+  <h3>Découvrez 75 000 lieux à visiter, 16 000 activités et 500 000 hébergements</h3>
+
+  <mat-stepper #stepper linear orientation="vertical">
+    <mat-step [stepControl]="controlCity" label="Saisir les lieux">
+
+      <form [formGroup]="controlCity">
+
+        <mat-form-field class="inputCustom">
+          <mat-label>Départ</mat-label>
+          <input [matAutocomplete]="autoDep"
+                 aria-label="Départ"
+                 formControlName="depart"
+                 matInput
+                 placeholder="Départ"
+                 type="text">
+          <mat-autocomplete #autoDep="matAutocomplete" [displayWith]="render" autoActiveFirstOption>
+            @for (option of filteredOptionsDepart | async; track option) {
+              <mat-option [value]="option">{{ option.Code_postal }} - {{ option.Nom_commune }}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <mat-form-field class="inputCustom">
+          <mat-label>Arrivé</mat-label>
+          <input [matAutocomplete]="autoArr"
+                 aria-label="Départ"
+                 formControlName="arrive"
+                 matInput
+                 placeholder="Arrivé"
+                 type="text">
+          <mat-autocomplete #autoArr="matAutocomplete" [displayWith]="render" autoActiveFirstOption>
+            @for (option of filteredOptionsArrive | async; track option) {
+              <mat-option [value]="option">{{ option.Code_postal }} - {{ option.Nom_commune }}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <div>
+          <button mat-raised-button matStepperNext>Suivant</button>
+        </div>
+
+      </form>
+
+    </mat-step>
+
+    <mat-step [stepControl]="controlDate" label="Saisir la date de début">
+
+      <form [formGroup]="controlDate">
+
+        <mat-form-field class="inputCustom">
+          <mat-label>Date de départ</mat-label>
+          <input formControlName="start" matInput required type="date">
+        </mat-form-field>
+
+        <div>
+          <button mat-raised-button matStepperPrevious>Retour</button>
+          <button (click)="getTrips()" mat-raised-button matStepperNext>Suivant</button>
+        </div>
+
+      </form>
+
+    </mat-step>
+
+    <mat-step>
+      <ng-template matStepLabel>Réservation</ng-template>
+      <div>
+        <div class="content_trip">
+          <h4>Liste des voyages</h4>
+
+          <form [formGroup]="filter">
+
+            <mat-form-field>
+              <mat-label>Travel Type</mat-label>
+              <mat-select formControlName="travelType">
+                @for (food of getOption(); track food) {
+                  <mat-option [value]="food">{{food}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="inputCustom">
+              <mat-label>Prix Max</mat-label>
+              <input formControlName="prix" matInput type="number">
+            </mat-form-field>
+
+          </form>
+
+          <div *ngFor="let trip of trips | filterTrip:filter.value['prix']:filter.value['travelType']" class="trip">
+            <div class="dest">
+              <img alt="save" height="30" ngSrc="../../../assets/svg/heart-shine-svgrepo-com.svg" priority width="30" (click)="saveSearch(trip)"/>
+              <h2>{{ trip.departure }} - {{ trip.arrival }}</h2>
+            </div>
+            <div class="travelType">
+              <div *ngIf="trip.travelType.travelType === 'BATEAU'">
+                <img alt="boat" height="50" ngSrc="../../../assets/svg/boat-svgrepo-com.svg" priority width="50"/>
+                <h4>Le bateau</h4>
+              </div>
+
+              <div *ngIf="trip.travelType.travelType === 'AVION'">
+                <img alt="avion" height="50" ngSrc="../../../assets/svg/plane-svgrepo-com.svg" priority width="50"/>
+                <h4>L'avion</h4>
+              </div>
+
+              <div *ngIf="trip.travelType.travelType === 'VOITURE'">
+                <img alt="car" height="50" ngSrc="../../../assets/svg/car-svgrepo-com.svg" priority width="50"/>
+                <h4>La voiture</h4>
+              </div>
+
+              <div *ngIf="trip.travelType.travelType === 'BUS'">
+                <img alt="bus" height="50" ngSrc="../../../assets/svg/bus-svgrepo-com.svg" priority width="50"/>
+                <h4>Le bus</h4>
+              </div>
+
+              <div *ngIf="trip.travelType.travelType === 'PIED'">
+                <img alt="pied" height="50" ngSrc="../../../assets/svg/hiker-walk-svgrepo-com.svg" priority width="50"/>
+                <h4>A pied</h4>
+              </div>
+
+              <div *ngIf="trip.travelType.travelType === 'TRAIN'">
+                <img alt="boat" height="50" ngSrc="../../../assets/svg/train-svgrepo-com.svg" priority width="50"/>
+                <h4>Le train</h4>
+              </div>
+            </div>
+            <div class="date">
+              <img alt="boat" height="20" ngSrc="../../../assets/svg/calendar-svgrepo-com.svg" priority width="20"/>
+              <p>{{ trip.startDate | date }}</p>
+            </div>
+
+            <form [formGroup]="controlReservation" class="formNb">
+              <mat-form-field>
+                <mat-label>Nombre de réservation</mat-label>
+                <input formControlName="nb" matInput required type="number">
+              </mat-form-field>
+            </form>
+
+            <div class="price">
+              <h4>{{ trip.price * controlReservation.value['nb'] }} €</h4>
+              <button (click)="reservation(trip)" color="primary" mat-raised-button>Réserver</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div>
+          <button mat-button matStepperPrevious>Back</button>
+          <button (click)="stepper.reset()" mat-button>Reset</button>
+        </div>
+      </div>
+    </mat-step>
+  </mat-stepper>
+
+</div>

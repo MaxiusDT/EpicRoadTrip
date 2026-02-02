@@ -1,0 +1,118 @@
+.booking_container {
+  margin-top: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.content_search {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  overflow-x: scroll;
+}
+
+.search {
+  position: relative;
+  background-color: white;
+  margin: 5px;
+  border-radius: 5px;
+  padding: 10px;
+  min-width: 300px;
+  box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+}
+
+.count {
+  text-align: left;
+  font-style: italic;
+  width: 100%;
+  padding-left: 20px;
+  color: #7e7e7e;
+}
+
+.count2 {
+  font-style: italic;
+  text-align: center;
+  width: 100%;
+  color: #7e7e7e;
+}
+
+
+.bottom {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.top {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: row;
+
+  h2 {
+    margin: 0 !important;
+  }
+
+  img {
+    margin-right: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 1px solid #0000001c;
+    padding: 4px;
+  }
+
+  img:hover {
+    background-color: rgba(109, 217, 30, 0.24);
+    border-radius: 5px;
+    transform: scale(1.05);
+  }
+}
+
+.cotent_search {
+  display: flex;
+  margin-top: 10px;
+  justify-content: start;
+  align-items: center;
+  flex-direction: row;
+  p {
+    margin: 0 !important;
+  }
+  img {
+    margin-right: 10px;
+  }
+}
+
+.booking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px solid #0f5132;
+  margin: 10px;
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 0 10px #0f5132;
+}
+
+.booking button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.booking h1 {
+  margin: 10px;
+}
+
+
+.travelTypeIcon {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}

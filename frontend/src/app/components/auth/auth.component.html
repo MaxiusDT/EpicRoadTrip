@@ -1,0 +1,82 @@
+<!--<div class="content-login">-->
+<!--  <div class="login">-->
+<!--    <h1>Interface de connexion</h1>-->
+
+<!--    <form [formGroup]="loginForm" (ngSubmit)="login()">-->
+
+<!--      <mat-form-field class="example-full-width">-->
+<!--        <mat-label>Email</mat-label>-->
+<!--        <input required matInput type="email" placeholder="olivier.fambol@mail.gg" formControlName="email">-->
+<!--      </mat-form-field>-->
+
+<!--      <mat-form-field class="example-full-width">-->
+<!--        <mat-label>Mot de passe</mat-label>-->
+<!--        <input required matInput type="password" placeholder="*******" formControlName="password">-->
+<!--      </mat-form-field>-->
+
+<!--      <button-->
+<!--        mat-raised-button-->
+<!--        color="primary"-->
+<!--        type="submit"-->
+<!--        [disabled]="!loginForm.valid"-->
+<!--      >-->
+<!--        Me connecter-->
+<!--      </button>-->
+
+<!--    </form>-->
+
+<!--    <button class="btn" mat-fab color="secondary" aria-label="Example icon button with a delete icon">-->
+<!--      <img priority ngSrc="../../../assets/svg/google-color-svgrepo-com.svg" alt="google" height="25" width="25"/>-->
+<!--    </button>-->
+
+<!--    <a routerLink="/signup">Créer un compte</a>-->
+<!--  </div>-->
+<!--</div>-->
+
+<div class="content_login">
+  <div class="left">
+
+    <div class="content_left">
+      <h1>Login</h1>
+      <p class="ici">Vous n'avez pas de compte ? <a routerLink="/signup">Créer un compte</a></p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Email</mat-label>
+          <input required matInput type="email" placeholder="olivier.fambol@mail.gg" formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input required matInput type="password" placeholder="*******" formControlName="password">
+        </mat-form-field>
+
+        <button
+          class="loginbtn"
+          type="submit"
+          [disabled]="!loginForm.valid"
+        >
+          Me connecter
+        </button>
+
+      </form>
+
+      <div class="sep">
+        <div></div>
+        <p>ou se connecter avec</p>
+        <div></div>
+      </div>
+
+      <button class="btn" aria-label="Example icon button with a delete icon">
+        <img priority ngSrc="../../../assets/svg/google-color-svgrepo-com.svg" alt="google" height="25" width="25"/>
+        Google
+      </button>
+    </div>
+  </div>
+  <div class="right">
+    <img
+      ngSrc="assets/img/Map.webp"
+      alt="world" height="1024" width="1792">
+  </div>
+</div>

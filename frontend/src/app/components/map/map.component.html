@@ -1,0 +1,32 @@
+<div class="map_content">
+
+  <div class="map"
+       leaflet
+       [leafletOptions]="options"
+       (leafletMapReady)="onMapReady($event)"
+  >
+  </div>
+
+
+  <div class="bottom">
+    <div class="filter">
+      <mat-form-field>
+        <mat-label>Filtre</mat-label>
+        <input matInput [ngModel]="filter" (ngModelChange)="filterData($event)">
+      </mat-form-field>
+    </div>
+    <div class="list">
+      <div *ngFor="let event of events?.festivals?.results">
+        <h1>{{event.nom_du_festival}}</h1>
+        <a [href]="event.site_internet_du_festival">Lien vers l'evenement</a>
+        <p>{{event.periode_principale_de_deroulement_du_festival}}</p>
+
+      </div>
+      <div *ngFor="let event of events?.museums?.results">
+        <h1>{{event.nom_officiel_du_musee}}</h1>
+        <a [href]="event.url">Lien vers l'evenement</a>
+        <p>{{event.telephone}}</p>
+      </div>
+    </div>
+  </div>
+</div>

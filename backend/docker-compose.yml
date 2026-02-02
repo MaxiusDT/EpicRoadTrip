@@ -1,0 +1,106 @@
+version: '3.9'
+
+services:
+  auth_db:
+    image: postgres:latest
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - auth/.env
+    ports:
+      - 5432:5432
+    volumes:
+      - auth_db:/var/lib/postgresql/data
+      
+  booking_db:
+    image: postgres:latest
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - booking/.env
+    ports:
+      - 5433:5432
+    volumes:
+      - booking_db:/var/lib/postgresql/data
+
+  event_redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"  # Expose le port 6379 sur le conteneur et le mappe au port 6379 de l'hôte
+    restart: always  # R
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml  # Assurez-vous de créer ce fichier de configuration
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    # depends_on:
+    #   - gateway  # Supposons que gateway est votre service qui expose les métriques
+
+  # Ajout de Grafana
+  grafana:
+    image: grafana/grafana
+    volumes:
+      - grafana_data:/var/lib/grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "safe_password"
+    ports:
+      - "3004:3000"
+
+#Documentation
+  auth_docs:
+    build:
+      context: .
+      dockerfile: Dockerfile.docs
+    volumes:
+      - ./auth:/docs
+    ports:
+      - "8081:8080"  # Mappe le port 8081 du conteneur sur le port 8080 de l'hôte
+    command: /bin/sh -c "compodoc -p /docs/tsconfig.json -s --port 8080"
+  
+  event_docs:
+    build:
+      context: .
+      dockerfile: Dockerfile.docs
+    volumes:
+      - ./event:/docs
+    ports:
+      - "8082:8080"  # Mappe le port 8082 du conteneur sur le port 8080 de l'hôte
+    command: /bin/sh -c "compodoc -p /docs/tsconfig.json -s --port 8080"
+  
+  booking_docs:
+    build:
+      context: .
+      dockerfile: Dockerfile.docs
+    volumes:
+      - ./booking:/docs
+    ports:
+      - "8083:8080"  # Mappe le port 8083 du conteneur sur le port 8080 de l'hôte
+    command: /bin/sh -c "compodoc -p /docs/tsconfig.json -s --port 8080"
+  
+  gateway_docs:
+    build:
+      context: .
+      dockerfile: Dockerfile.docs
+    volumes:
+      - ./gateway:/docs
+    ports:
+      - "8080:8080"  # Mappe le port 8080 du conteneur sur le port 8080 de l'hôte
+    command: /bin/sh -c "compodoc -p /docs/tsconfig.json -s --port 8080"
+  
+  frontend_docs:
+    build:
+      context: ../frontend  # Chemin relatif depuis le dossier backend au dossier frontend
+      dockerfile: Dockerfile.frontend.docs 
+    volumes:
+      - ../frontend:/docs 
+    ports:
+      - "8084:8080"  # Expose le port 8084 de l'hôte vers le port 8080 du conteneur
+    command: /bin/sh -c "compodoc -p tsconfig.app.json -s --port 8080"
+
+volumes:
+  auth_db:
+  booking_db:
+  grafana_data:

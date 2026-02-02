@@ -1,0 +1,8 @@
+# Étape 1 : Utilise une image Node.js comme base
+FROM node:14-alpine
+
+# Étape 2 : Installe Compodoc globalement dans le conteneur
+RUN npm install -g @compodoc/compodoc
+
+# Étape 3 : Définis le répertoire de travail
+WORKDIR /docs

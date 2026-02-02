@@ -1,0 +1,32 @@
+<div class="nav">
+  <button mat-icon-button color="primary" aria-label="icon button with a menu icon" (click)="toggleNav()">
+    <img priority ngSrc="../../../assets/svg/menu-svgrepo-com.svg" alt="menu" height="50" width="50"/>
+  </button>
+
+  <img priority ngSrc="../../../assets/img/icon.png" alt="icon" class="mainIcon" height="50" width="100"/>
+
+  <div></div>
+</div>
+
+<div [class]="'toggle ' + (open ? 'open' : 'close')">
+  <button mat-icon-button color="primary" aria-label="icon button with a menu icon" (click)="toggleNav()">
+    <img priority ngSrc="../../../assets/svg/close-square-svgrepo-com.svg" alt="menu" height="80" width="80"/>
+  </button>
+  <img priority ngSrc="../../../assets/img/icon.png" alt="icon" class="mainIcon" height="50" width="100"/>
+
+  <div *ngIf="token" class="user">
+    <h1>{{token.firstName.charAt(0)}}</h1>
+    <div>
+      <h2>{{token.firstName}}</h2>
+      <p>{{token.email}}</p>
+    </div>
+  </div>
+
+  <div class="items">
+    <h1>Menu</h1>
+    <a *ngFor="let item of getListLink()" (click)="close()" [routerLink]="[item.link]">
+      <img [src]="item.icon" alt="Image de tric de ouf">
+      {{item.title}}
+    </a>
+  </div>
+</div>

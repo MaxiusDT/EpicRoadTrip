@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  auth_test_db:
+    image: postgres:latest
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - auth/.env.test
+    ports:
+      - 5435:5432
+    volumes:
+      - auth_test_db:/var/lib/postgresql/data
+
+  booking_test_db:
+    image: postgres:latest
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - booking/.env.test
+    ports:
+      - 5436:5432
+    volumes:
+      - booking_test_db:/var/lib/postgresql/data
+
+  event_test_db:
+    image: postgres:latest
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - event/.env.test
+    ports:
+      - 5437:5432
+    volumes:
+      - event_test_db:/var/lib/postgresql/data
+
+volumes:
+  auth_test_db:
+  booking_test_db:
+  event_test_db:

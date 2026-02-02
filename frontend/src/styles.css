@@ -1,0 +1,46 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: #f3f3f3;
+  margin: 0;
+}
+
+* {
+  font-family: "Nunito", sans-serif !important;
+  font-optical-sizing: auto;
+  font-style: normal;
+  transition: all .3s ease-in-out;
+}
+
+.warn {
+  background-color: rgba(244, 67, 54, 0.19) !important;
+  border: 1px solid red;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-size: 15px;
+  color: black;
+  cursor: pointer;
+}
+
+.warn:hover {
+  background-color: rgba(244, 67, 54, 0.45) !important;
+}
+.basic {
+  background-color: rgba(112, 187, 232, 0.17) !important;
+  border: 1px solid #3b56a5;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-size: 15px;
+  color: black;
+  cursor: pointer;
+}
+
+.basic:hover {
+  background-color: rgba(70, 153, 196, 0.35) !important;
+}

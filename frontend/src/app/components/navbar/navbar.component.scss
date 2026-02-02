@@ -1,0 +1,137 @@
+.nav {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: white;
+  height: 60px;
+  z-index: 998;
+  box-shadow: 0 0 2px 1px rgba(11, 15, 35, 0.3)
+}
+
+.connect {
+  margin-right: 20px;
+}
+
+.nav h1 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.open {
+  transform: translateX(0);
+}
+
+.close {
+  transform: translateX(-450px);
+}
+
+.toggle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 400px;
+  background-color: white;
+  z-index: 10000;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 1px 1px 10px 1px #000;
+  transition: all .3s ease-in-out;
+}
+
+.toggle h1 {
+  margin-top: 20px;
+}
+
+.mainIcon {
+  width: 130px;
+  border-radius: 10px 3px 10px 3px;
+}
+
+.items {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  width: 90%;
+  flex-direction: column;
+
+  h1 {
+    color: #afafaf;
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+
+  a {
+    width: 100%;
+    text-align: left;
+    padding: 10px 0 10px 10px;
+    transition: all .2s ease-in-out;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    border-radius: 5px;
+    img {
+      width: 20px;
+      margin-right: 10px;
+    }
+  }
+
+  a:hover {
+    background-color: #f3f2f2;
+  }
+}
+
+.user:hover {
+  background-color: #f3f2f2;
+}
+
+.user {
+  display: flex;
+  border-radius: 5px;
+  align-items: center;
+  padding: 10px 10px;
+  transition: all .2s ease-in-out;
+  width: 90%;
+  margin-top: 20px;
+
+  h1 {
+    padding: 10px;
+    background-color: rgba(59, 86, 165, 0.56);
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    margin: 0 !important;
+    color: white;
+    font-weight: bolder;
+  }
+
+  div {
+    margin-left: 20px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+
+    h2 {
+      margin: 0 !important;
+    }
+    p {
+      font-style: italic;
+      color: #626262;
+      margin: 0 !important;
+    }
+  }
+}
+

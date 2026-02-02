@@ -1,0 +1,45 @@
+<div class="content-signup">
+  <div class="signup">
+    <h1>Création d'un compte</h1>
+
+    <form [formGroup]="signupForm" (ngSubmit)="register()">
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Prénom</mat-label>
+        <input required matInput type="text" placeholder="Olivier" formControlName="firstName">
+      </mat-form-field>
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Nom</mat-label>
+        <input required matInput type="text" placeholder="Fambol" formControlName="lastName">
+      </mat-form-field>
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Email</mat-label>
+        <input required matInput type="email" placeholder="olivier.fambol@mail.gg" formControlName="email">
+      </mat-form-field>
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input required matInput type="password" placeholder="*******" formControlName="password">
+      </mat-form-field>
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Confirmation mot de passe</mat-label>
+        <input required matInput type="password" placeholder="*******" formControlName="passwordConfirm">
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="!signupForm.valid"
+      >
+        Créer mon compte
+      </button>
+
+    </form>
+
+    <a routerLink="/login">Se connecter</a>
+  </div>
+</div>
